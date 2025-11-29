@@ -8,7 +8,8 @@ client = discord.Client(intents=discord.Intents.default())
 
 @client.event
 async def on_ready():
-    print(f"Logged in as {client.user}")
-    client.loop.create_task(status_loop())
+    print("Bot logged in as:", client.user)
+    channel = client.get_channel(CHANNEL_ID)
+    print("Found channel:", channel)
 
 client.run(TOKEN)
